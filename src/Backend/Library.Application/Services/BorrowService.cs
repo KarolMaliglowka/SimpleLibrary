@@ -39,7 +39,7 @@ public class BorrowService(
             throw new NotFoundException("Book", $" with id: {borrowDto.BookId}");
         }
 
-        var newBorrow = new Borrow(user, book, DateTime.UtcNow);
+        var newBorrow = new Borrow(user, book, DateTime.UtcNow, borrowDto.ReturnDate);
         await borrowRepository.AddBorrowAsync(newBorrow);
 
         book.SetAvailable(false);
