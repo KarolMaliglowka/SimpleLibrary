@@ -517,7 +517,8 @@ public class BookService(
                     ).ToList(),
                     UserId = x.User.Id,
                     UserFullName = $"{x.User.Surname} {x.User.Name}",
-                    BorrowDate = x.BorrowDate
+                    BorrowDate = x.BorrowDate,
+                    ReturnDate = x.ReturnDate
                 })
                 .OrderBy(x => x.BookName)
         ];

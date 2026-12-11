@@ -16,7 +16,7 @@ public class GlobalExceptionHandler : IExceptionHandler
                 await context.Response.WriteAsJsonAsync(new
                 {
                     message = ex.Message
-                });
+                }, cancellationToken: cancellationToken);
                 return true;
 
             case IsInUseException ex:
@@ -24,7 +24,7 @@ public class GlobalExceptionHandler : IExceptionHandler
                 await context.Response.WriteAsJsonAsync(new
                 {
                     message = ex.Message
-                });
+                }, cancellationToken: cancellationToken);
                 return true;
             
             case AlreadyExistsException ex:
@@ -32,7 +32,7 @@ public class GlobalExceptionHandler : IExceptionHandler
                 await context.Response.WriteAsJsonAsync(new
                 {
                     message = ex.Message
-                });
+                }, cancellationToken: cancellationToken);
                 return true;
 
             default:
@@ -40,7 +40,7 @@ public class GlobalExceptionHandler : IExceptionHandler
                 await context.Response.WriteAsJsonAsync(new
                 {
                     message = "Unexpected error."
-                });
+                }, cancellationToken: cancellationToken);
                 return true;
         }
     }
